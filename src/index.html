@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-required" style="display:none; text-align:center; padding:40px;">
+  <p>Loading...</p>
+</div>
+
+<div class="app" id="app-main" style="display:none;">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">SL</span>
+      <div class="brand-text">
+        <span class="brand-name">Student Ledger</span>
+        <span id="user-role" class="brand-sub">Loading...</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav-menu">
+      <!-- Nav items injected by role -->
+    </nav>
+
+    <div class="sidebar-footer" id="user-menu">
+      <div id="user-info" style="margin-bottom: 12px; font-size: 12px;">
+        <strong id="user-name">User</strong><br />
+        <span id="user-email" style="color: #8B8779; font-size: 11px;"></span>
+      </div>
+      <button id="logout-btn" style="border: none; background: rgba(255,255,255,0.1); color: #C9C5B8; width: 100%; padding: 8px; border-radius: 6px; font-size: 12px; cursor: pointer;">Logout</button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main">
+
+    <!-- ---------- ADMIN DASHBOARD ---------- -->
+    <section id="admin-users-view" class="view" style="display:none;">
+      <header class="view-header">
+        <div>
+          <h1>User Management</h1>
+          <p class="view-sub">Manage all users, teachers, and students.</p>
+        </div>
+        <button class="btn btn-primary" id="open-add-user-modal" style="display:none;">+ Add user</button>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="search-users" placeholder="Search users..." />
+        <select id="filter-role">
+          <option value="">All roles</option>
+          <option value="admin">Admin</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+          </tbody>
+        </table>
+        <p id="empty-users-state" class="empty-state" hidden>No users found.</p>
+      </div>
+    </section>
+
+    <!-- ---------- DASHBOARD VIEW ---------- -->
+    <section id="dashboard-view" class="view is-active">
+      <header class="view-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="view-sub" id="dashboard-sub">A snapshot of who's enrolled right now.</p>
+        </div>
+      </header>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total students</span>
+          <span class="stat-number" id="stat-total">—</span>
+        </div>
+        <div class="stat-card accent-sage">
+          <span class="stat-label">Active</span>
+          <span class="stat-number" id="stat-active">—</span>
+        </div>
+        <div class="stat-card accent-gold">
+          <span class="stat-label">Graduated</span>
+          <span class="stat-number" id="stat-graduated">—</span>
+        </div>
+        <div class="stat-card accent-brick">
+          <span class="stat-label">Inactive</span>
+          <span class="stat-number" id="stat-inactive">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Average GPA</span>
+          <span class="stat-number" id="stat-gpa">—</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Enrollment by course</h2>
+        <div id="course-breakdown" class="breakdown"></div>
+      </div>
+    </section>
+
+    <!-- ---------- STUDENTS VIEW ---------- -->
+    <section id="students-view" class="view">
+      <header class="view-header">
+        <div>
+          <h1 id="students-title">Students</h1>
+          <p class="view-sub">Add, search, and manage every record.</p>
+        </div>
+        <button class="btn btn-primary" id="open-add-modal" style="display:none;">+ Add student</button>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search by name, email, or ID…" />
+        <select id="filter-course"><option value="">All courses</option></select>
+        <select id="filter-year"><option value="">All years</option></select>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Graduated">Graduated</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>GPA</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <!-- rows injected by script.js -->
+          </tbody>
+        </table>
+        <p id="empty-state" class="empty-state" hidden>No students match your search.</p>
+      </div>
+    </section>
+
+    <!-- ---------- STUDENT PROFILE VIEW ---------- -->
+    <section id="student-profile-view" class="view">
+      <header class="view-header">
+        <div>
+          <h1>My Profile</h1>
+          <p class="view-sub">Your academic information and records.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div>
+              <p style="margin: 0 0 4px; font-size: 11px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Full Name</p>
+              <p style="margin: 0; font-size: 16px; font-weight: 500;" id="profile-name">-</p>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px; font-size: 11px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Email</p>
+              <p style="margin: 0; font-size: 16px; font-weight: 500;" id="profile-email">-</p>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px; font-size: 11px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">GPA</p>
+              <p style="margin: 0; font-size: 16px; font-weight: 500;" id="profile-gpa">-</p>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px; font-size: 11px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Status</p>
+              <p style="margin: 0; font-size: 16px; font-weight: 500;" id="profile-status">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Attendance</h2>
+        <div id="attendance-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+
+      <header class="view-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="view-sub">A snapshot of who's enrolled right now.</p>
+        </div>
+      </header>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total students</span>
+          <span class="stat-number" id="stat-total">—</span>
+        </div>
+        <div class="stat-card accent-sage">
+          <span class="stat-label">Active</span>
+          <span class="stat-number" id="stat-active">—</span>
+        </div>
+        <div class="stat-card accent-gold">
+          <span class="stat-label">Graduated</span>
+          <span class="stat-number" id="stat-graduated">—</span>
+        </div>
+        <div class="stat-card accent-brick">
+          <span class="stat-label">Inactive</span>
+          <span class="stat-number" id="stat-inactive">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Average GPA</span>
+          <span class="stat-number" id="stat-gpa">—</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Enrollment by course</h2>
+        <div id="course-breakdown" class="breakdown"></div>
+      </div>
+    </section>
+
+    <!-- ---------- STUDENTS VIEW ---------- -->
+    <section id="students-view" class="view">
+      <header class="view-header">
+        <div>
+          <h1>Students</h1>
+          <p class="view-sub">Add, search, and manage every record.</p>
+        </div>
+        <button class="btn btn-primary" id="open-add-modal">+ Add student</button>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search by name, email, or ID…" />
+        <select id="filter-course"><option value="">All courses</option></select>
+        <select id="filter-year"><option value="">All years</option></select>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Graduated">Graduated</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>GPA</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <!-- rows injected by script.js -->
+          </tbody>
+        </table>
+        <p id="empty-state" class="empty-state" hidden>No students match your search.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ ADD / EDIT MODAL ============ -->
+<div class="modal-backdrop" id="student-modal-backdrop" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">Add student</h2>
+      <button class="icon-btn" id="close-modal" aria-label="Close">✕</button>
+    </div>
+
+    <form id="student-form">
+      <input type="hidden" id="student-id" />
+
+      <div class="form-row">
+        <label>First name
+          <input type="text" id="f-firstName" required />
+        </label>
+        <label>Last name
+          <input type="text" id="f-lastName" required />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>Email
+          <input type="email" id="f-email" required />
+        </label>
+        <label>Phone
+          <input type="text" id="f-phone" placeholder="Optional" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>Course
+          <input type="text" id="f-course" list="course-suggestions" required placeholder="e.g. Computer Science" />
+          <datalist id="course-suggestions"></datalist>
+        </label>
+        <label>Year level
+          <select id="f-year" required>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>GPA
+          <input type="number" id="f-gpa" min="0" max="4" step="0.1" placeholder="0.0 – 4.0" />
+        </label>
+        <label>Status
+          <select id="f-status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Graduated">Graduated</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>Enrollment date
+          <input type="date" id="f-enrollmentDate" />
+        </label>
+      </div>
+
+      <p class="form-error" id="form-error" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancel-form">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submit-form">Save student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRM MODAL ============ -->
+<div class="modal-backdrop" id="delete-modal-backdrop" hidden>
+  <div class="modal modal-small">
+    <div class="modal-head">
+      <h2>Remove student?</h2>
+      <button class="icon-btn" id="close-delete-modal" aria-label="Close">✕</button>
+    </div>
+    <p id="delete-modal-text">This will permanently remove the record. This can't be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="cancel-delete">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirm-delete">Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>

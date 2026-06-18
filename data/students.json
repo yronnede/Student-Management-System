@@ -1,0 +1,28 @@
+[
+  {
+    "id": "STU00003",
+    "firstName": "Carol",
+    "lastName": "Davis",
+    "email": "carol.davis@school.edu",
+    "phone": "555-0103",
+    "course": "Physics",
+    "year": "4th Year",
+    "gpa": 3.91,
+    "status": "Graduated",
+    "enrollmentDate": "2021-09-01",
+    "teacherId": "teacher1"
+  },
+  {
+    "id": "STU00004",
+    "firstName": "David",
+    "lastName": "Wilson",
+    "email": "david.wilson@school.edu",
+    "phone": "555-0104",
+    "course": "Computer Science",
+    "year": "1st Year",
+    "gpa": 2.88,
+    "status": "Inactive",
+    "enrollmentDate": "2024-09-01",
+    "teacherId": "teacher2"
+  }
+]

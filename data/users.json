@@ -1,0 +1,47 @@
+[
+  {
+    "id": "USR00001",
+    "username": "admin",
+    "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "fullName": "System Administrator",
+    "email": "admin@school.edu",
+    "role": "admin",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "USR00002",
+    "username": "teacher1",
+    "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "fullName": "Dr. Sarah Johnson",
+    "email": "sarah.johnson@school.edu",
+    "role": "teacher",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "USR00003",
+    "username": "teacher2",
+    "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "fullName": "Prof. Michael Chen",
+    "email": "michael.chen@school.edu",
+    "role": "teacher",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "USR00004",
+    "username": "student1",
+    "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "fullName": "Alice Johnson",
+    "email": "alice.johnson@school.edu",
+    "role": "student",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "USR00005",
+    "username": "student2",
+    "password": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "fullName": "Bob Smith",
+    "email": "bob.smith@school.edu",
+    "role": "student",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  }
+]

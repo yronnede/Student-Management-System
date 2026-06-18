@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Student Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-raised: #FFFFFF;
+      --ink: #20242B;
+      --ink-soft: #5A5F6B;
+      --ledger-blue: #2C4870;
+      --gold: #C68A3D;
+      --brick: #A8493D;
+      --mist: #E2DDD0;
+      --font-display: "Fraunces", serif;
+      --font-body: "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      background: var(--paper-raised);
+      border: 1px solid var(--mist);
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 1px 2px rgba(32, 36, 43, 0.06), 0 8px 24px rgba(32, 36, 43, 0.05);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .login-header h1 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .login-header p {
+      color: var(--ink-soft);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 14px;
+      border: 1px solid var(--mist);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: var(--paper);
+    }
+
+    .form-group input:focus {
+      outline: 2px solid var(--ledger-blue);
+      outline-offset: 1px;
+    }
+
+    .demo-creds {
+      background: #F0F4F8;
+      border-left: 3px solid var(--ledger-blue);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .demo-creds strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .demo-cred-item {
+      margin: 4px 0;
+      font-family: monospace;
+      color: var(--ink-soft);
+    }
+
+    .login-error {
+      background: #F1DAD4;
+      color: var(--brick);
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 12px 18px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-header">
+    <div class="brand-mark">SL</div>
+    <h1>Student Ledger</h1>
+    <p>Sign in to your account</p>
+  </div>
+
+  <div class="demo-creds">
+    <strong>Demo Credentials</strong>
+    <div class="demo-cred-item"><strong>Admin:</strong> admin / admin</div>
+    <div class="demo-cred-item"><strong>Teacher:</strong> teacher1 / admin</div>
+    <div class="demo-cred-item"><strong>Student:</strong> student1 / admin</div>
+  </div>
+
+  <form id="login-form">
+    <div id="login-error" class="login-error"></div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" required autofocus />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="submit-btn">Sign In</button>
+  </form>
+
+  <div class="login-footer">
+    Version 1.0 — Student Management System
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
